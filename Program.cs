@@ -4,15 +4,25 @@
     new Lekar { Jmeno = "Barbora" }
 };
 
-Console.WriteLine("Mozne kombinace smen:");
-foreach (Lekar denni in lekari)
+int pocetDni = 2;
+int pocetReseni = 0;
+
+Lekar[] denniSmeny = new Lekar[pocetDni];
+Lekar[] nocniSmeny = new Lekar[pocetDni];
+
+Console.WriteLine("Stiskni ENTER pro zahajeni generovani");
+Console.ReadLine();
+
+Generuj(0);
+
+Console.WriteLine($"Pocet reseni: {pocetReseni}");
+
+
+void Generuj(int den)
 {
-    foreach (Lekar nocni in lekari)
+    if (den == pocetDni)
     {
-        if (denni == nocni)
-        {
-            continue;
-        }
-        Console.WriteLine($"Denni: {denni.Jmeno}, Nocni: {nocni.Jmeno}");
+        pocetReseni++;
+        Console.WriteLine();
     }
 }
