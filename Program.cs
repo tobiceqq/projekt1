@@ -4,8 +4,15 @@
     new Lekar { Jmeno = "Barbora" }
 };
 
-Console.WriteLine("Seznam lekaru:");
-foreach (Lekar lekar in lekari)
+Console.WriteLine("Mozne kombinace smen:");
+foreach (Lekar denni in lekari)
 {
-    Console.WriteLine(lekar.Jmeno);
+    foreach (Lekar nocni in lekari)
+    {
+        if (denni == nocni)
+        {
+            continue;
+        }
+        Console.WriteLine($"Denni: {denni.Jmeno}, Nocni: {nocni.Jmeno}");
+    }
 }
