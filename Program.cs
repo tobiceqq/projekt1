@@ -1,10 +1,33 @@
 ﻿List<Lekar> lekari = new()
 {
-    new Lekar { Jmeno = "Adam" },
-    new Lekar { Jmeno = "Barbora" }
+    new Lekar
+    {
+        Jmeno = "Adam",
+        NedostupneDny = new() { 1, 3 }
+    },
+    new Lekar
+    {
+        Jmeno = "Barbora",
+        NedostupneDny = new() { 6, 7 }
+    },
+    new Lekar
+    {
+        Jmeno = "Cyril",
+        MuzeDenni = false
+    },
+    new Lekar
+    {
+        Jmeno = "David",
+        MinSmen = 2
+    },
+    new Lekar
+    {
+        Jmeno = "Eva",
+        MaxSmen = 3
+    }
 };
 
-int pocetDni = 2;
+int pocetDni = 1;
 int pocetReseni = 0;
 
 Lekar[] denniSmeny = new Lekar[pocetDni];
@@ -35,9 +58,19 @@ void Generuj(int den)
 
     foreach (Lekar denni in lekari)
     {
+        if (!Pravidla.JeDostupny(denni, den + 1, false))
+        {
+            continue;
+        }
+
         foreach (Lekar nocni in lekari)
         {
             if (denni == nocni)
+            {
+                continue;
+            }
+
+            if (!Pravidla.JeDostupny(nocni, den + 1, true))
             {
                 continue;
             }
