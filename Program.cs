@@ -23,6 +23,28 @@ void Generuj(int den)
     if (den == pocetDni)
     {
         pocetReseni++;
-        Console.WriteLine();
+        Console.WriteLine($"\nRozpis {pocetReseni}:");
+
+        for (int i = 0; i < pocetDni; i++)
+        {
+            Console.WriteLine($"Den {i + 1}: Denni: {denniSmeny[i].Jmeno}, Nocni: {nocniSmeny[i].Jmeno}");
+        }
+
+        return;
+    }
+
+    foreach (Lekar denni in lekari)
+    {
+        foreach (Lekar nocni in lekari)
+        {
+            if (denni == nocni)
+            {
+                continue;
+            }
+
+            denniSmeny[den] = denni;
+            nocniSmeny[den] = nocni;
+            Generuj(den + 1);
+        }
     }
 }
