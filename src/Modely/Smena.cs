@@ -1,0 +1,1 @@
+public enum Smena { Volno, Denni, Nocni }

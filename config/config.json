@@ -1,0 +1,38 @@
+{
+  "Autor": "Tobiáš Bíreš",
+  "Nemocnice": "Kontrola pondělí",
+  "Zacatek": "2027-02-01",
+  "Dni": 1,
+  "Pracovnici": 4,
+  "Rezim": "VSE",
+  "Limit": 1,
+  "Sekundy": 30,
+  "UkladatVse": false,
+  "Denni": {
+    "Pocet": 1
+  },
+  "Nocni": {
+    "Pocet": 1
+  },
+  "Lekari": [
+    {
+      "Jmeno": "Adam",
+      "NedostupneDny": [
+        1
+      ]
+    },
+    {
+      "Jmeno": "Barbora"
+    },
+    {
+      "Jmeno": "Cyril",
+      "MuzeDenni": false
+    },
+    {
+      "Jmeno": "David"
+    },
+    {
+      "Jmeno": "Eva"
+    }
+  ]
+}

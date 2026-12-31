@@ -1,0 +1,25 @@
+{
+  "Autor": "Tobiáš Bíreš",
+  "Nemocnice": "VO1",
+  "Zacatek": "2027-02-01",
+  "Dni": 2,
+  "Pracovnici": 4,
+  "Rezim": "VSE",
+  "Limit": 1,
+  "Sekundy": 30,
+  "UkladatVse": false,
+  "Denni": {
+    "Pocet": 1
+  },
+  "Nocni": {
+    "Pocet": 1
+  },
+  "Lekari": [
+    {
+      "Jmeno": "Adam"
+    },
+    {
+      "Jmeno": "Barbora"
+    }
+  ]
+}

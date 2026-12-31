@@ -1,0 +1,46 @@
+{
+  "Autor": "Tobiáš Bíreš",
+  "Nemocnice": "VT2",
+  "Zacatek": "2027-02-01",
+  "Dni": 7,
+  "Pracovnici": 4,
+  "Rezim": "VSE",
+  "Limit": 1,
+  "Sekundy": 30,
+  "UkladatVse": false,
+  "Denni": {
+    "Pocet": 1
+  },
+  "Nocni": {
+    "Pocet": 1
+  },
+  "ZakazPoNocni": true,
+  "Lekari": [
+    {
+      "Jmeno": "Adam",
+      "NedostupneDny": [
+        1,
+        3
+      ]
+    },
+    {
+      "Jmeno": "Barbora",
+      "NedostupneDny": [
+        6,
+        7
+      ]
+    },
+    {
+      "Jmeno": "Cyril",
+      "MuzeDenni": false
+    },
+    {
+      "Jmeno": "David",
+      "MinSmen": 2
+    },
+    {
+      "Jmeno": "Eva",
+      "MaxSmen": 3
+    }
+  ]
+}

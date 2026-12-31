@@ -1,0 +1,127 @@
+{
+  "Autor": "Tobiáš Bíreš",
+  "Nemocnice": "O4V",
+  "Zacatek": "2027-02-01",
+  "Dni": 28,
+  "Pracovnici": 4,
+  "Rezim": "LIMIT",
+  "Limit": 1,
+  "Sekundy": 30,
+  "UkladatVse": false,
+  "Denni": {
+    "Pocet": 3
+  },
+  "Nocni": {
+    "Pocet": 2
+  },
+  "Zmeny": [
+    {
+      "Dny": [
+        6,
+        7,
+        13,
+        14,
+        20,
+        21,
+        27,
+        28
+      ],
+      "Nocni": false,
+      "Obsazeni": {
+        "Pocet": 2
+      }
+    }
+  ],
+  "Lekari": [
+    {
+      "Jmeno": "Adam",
+      "NedostupneDny": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "Jmeno": "Barbora",
+      "NedostupneDny": [
+        1,
+        8,
+        15
+      ]
+    },
+    {
+      "Jmeno": "Cyril",
+      "BezNocni": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "Jmeno": "David",
+      "MaxSmen": 8
+    },
+    {
+      "Jmeno": "Eva",
+      "NesmiS": [
+        "Filip"
+      ],
+      "DnyZakazuDvojic": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        15,
+        16,
+        17,
+        18,
+        19,
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "Jmeno": "Filip"
+    },
+    {
+      "Jmeno": "Gabriela",
+      "MaxDniZaSebou": 3
+    },
+    {
+      "Jmeno": "Hana",
+      "MinDennichTydne": 1
+    },
+    {
+      "Jmeno": "Ivan",
+      "Preferuje": "N"
+    },
+    {
+      "Jmeno": "Jana",
+      "Preferuje": "D"
+    }
+  ]
+}

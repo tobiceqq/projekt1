@@ -1,0 +1,79 @@
+{
+  "Autor": "Tobiáš Bíreš",
+  "Nemocnice": "VU3",
+  "Zacatek": "2027-02-01",
+  "Dni": 7,
+  "Pracovnici": 4,
+  "Rezim": "LIMIT",
+  "Limit": 10,
+  "Sekundy": 30,
+  "UkladatVse": false,
+  "Denni": {
+    "Pocet": 2,
+    "Kvalifikace": {
+      "Chirurgie": 1
+    }
+  },
+  "Nocni": {
+    "Pocet": 2,
+    "Kvalifikace": {
+      "Chirurgie": 1
+    }
+  },
+  "Lekari": [
+    {
+      "Jmeno": "Adam",
+      "Kvalifikace": [
+        "Chirurgie"
+      ]
+    },
+    {
+      "Jmeno": "Barbora",
+      "Kvalifikace": [
+        "Chirurgie"
+      ],
+      "NesmiS": [
+        "Cyril"
+      ]
+    },
+    {
+      "Jmeno": "Cyril",
+      "Kvalifikace": [
+        "Chirurgie"
+      ]
+    },
+    {
+      "Jmeno": "David",
+      "VyzadujeJednohoZ": [
+        "Adam",
+        "Gabriela"
+      ]
+    },
+    {
+      "Jmeno": "Eva",
+      "NedostupneDny": [
+        2,
+        4
+      ]
+    },
+    {
+      "Jmeno": "Filip",
+      "NedostupneDny": [
+        6,
+        7
+      ]
+    },
+    {
+      "Jmeno": "Gabriela",
+      "Kvalifikace": [
+        "Chirurgie",
+        "Intenzivní medicína"
+      ],
+      "MaxNociZaSebou": 1
+    },
+    {
+      "Jmeno": "Hana",
+      "MuzeNocni": false
+    }
+  ]
+}
