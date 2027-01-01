@@ -15,9 +15,14 @@ public class Konfigurace
     public Obsazeni Nocni { get; set; } = new();
     public Zmena[] Zmeny { get; set; } = [];
 
-    public Obsazeni Potreba(int den, bool noc) =>
-        Zmeny.FirstOrDefault(z => z.Nocni == noc && z.Dny.Contains(den))?.Obsazeni
-        ?? (noc ? Nocni : Denni);
+    public Obsazeni Potreba(int den, bool noc)
+    {
+        foreach (var zmena in Zmeny)
+            if (zmena.Nocni == noc && zmena.Dny.Contains(den))
+                return zmena.Obsazeni;
+
+        return noc ? Nocni : Denni;
+    }
 }
 
 public class Obsazeni

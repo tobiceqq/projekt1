@@ -13,12 +13,9 @@ public class Rozpis
 
     public void Nastav(int den, int lekar, Smena smena)
     {
-        if (Sluzby[den, lekar] != Smena.Volno)
-            Pocty[lekar]--;
-
+        if (Sluzby[den, lekar] != Smena.Volno) Pocty[lekar]--;
         Sluzby[den, lekar] = smena;
-        if (smena != Smena.Volno)
-            Pocty[lekar]++;
+        if (smena != Smena.Volno) Pocty[lekar]++;
     }
 
     public Rozpis Kopie()

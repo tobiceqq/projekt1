@@ -17,21 +17,21 @@ public static class SpravceKonfigurace
         return k;
     }
 
+    static void OverDny(int[] dny, int pocetDni)
+    {
+        if (dny.Any(d => d < 1 || d > pocetDni))
+            throw new InvalidDataException($"Čísla dnů musí být v rozsahu 1 až {pocetDni}.");
+    }
+
+    static void OverObsazeni(Obsazeni o)
+    {
+        if (o.Pocet is < 0 or > 100 || o.Kvalifikace.Any(p =>
+            string.IsNullOrWhiteSpace(p.Key) || p.Value < 1 || p.Value > o.Pocet))
+            throw new InvalidDataException("Chybné obsazení (0–100) nebo minimum kvalifikace.");
+    }
+
     public static void Over(Konfigurace k)
     {
-        void OverDny(int[] dny)
-        {
-            if (dny.Any(d => d < 1 || d > k.Dni))
-                throw new InvalidDataException($"Čísla dnů musí být v rozsahu 1 až {k.Dni}.");
-        }
-
-        void OverObsazeni(Obsazeni o)
-        {
-            if (o.Pocet is < 0 or > 100 || o.Kvalifikace.Any(p =>
-                string.IsNullOrWhiteSpace(p.Key) || p.Value < 1 || p.Value > o.Pocet))
-                throw new InvalidDataException("Chybné obsazení (0–100) nebo minimum kvalifikace.");
-        }
-
         if (string.IsNullOrWhiteSpace(k.Nemocnice) || k.Dni is < 1 or > 62 ||
             k.Zacatek.DayNumber + k.Dni - 1 > DateOnly.MaxValue.DayNumber)
             throw new InvalidDataException("Zkontroluj nemocnici, začátek a délku období (1–62 dní).");
@@ -46,7 +46,7 @@ public static class SpravceKonfigurace
         {
             if (z == null || z.Dny.Length == 0)
                 throw new InvalidDataException("Změna musí mít dny.");
-            OverDny(z.Dny);
+            OverDny(z.Dny, k.Dni);
             OverObsazeni(z.Obsazeni);
             foreach (int d in z.Dny)
                 if (!zmeneno.Add((d, z.Nocni)))
@@ -64,10 +64,10 @@ public static class SpravceKonfigurace
         }
         foreach (var l in k.Lekari)
         {
-            OverDny(l.NedostupneDny);
-            OverDny(l.BezDenni);
-            OverDny(l.BezNocni);
-            OverDny(l.DnyZakazuDvojic);
+            OverDny(l.NedostupneDny, k.Dni);
+            OverDny(l.BezDenni, k.Dni);
+            OverDny(l.BezNocni, k.Dni);
+            OverDny(l.DnyZakazuDvojic, k.Dni);
             if (l.MinSmen < 0 || l.MaxSmen < l.MinSmen || l.MaxDniZaSebou < 1 ||
                 l.MaxNociZaSebou < 1 || l.MinDennichTydne is < 0 or > 7 ||
                 l.Preferuje is not ("" or "D" or "N") || l.Kvalifikace.Any(string.IsNullOrWhiteSpace))

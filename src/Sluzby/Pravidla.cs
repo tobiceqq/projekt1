@@ -1,38 +1,35 @@
 public static class Pravidla
 {
     // V JSON je prvni den 1, v celem vypoctu je prvni index 0
-    public static bool JeDostupny(Lekar l, int den, Smena smena)
+    public static bool JeDostupny(Lekar lekar, int den, Smena smena)
     {
         int cislo = den + 1;
-        if (l.NedostupneDny.Contains(cislo)) return false;
-        return smena switch
-        {
-            Smena.Denni => l.MuzeDenni && !l.BezDenni.Contains(cislo),
-            Smena.Nocni => l.MuzeNocni && !l.BezNocni.Contains(cislo),
-            _ => false
-        };
+        if (lekar.NedostupneDny.Contains(cislo)) return false;
+        if (smena == Smena.Denni) return lekar.MuzeDenni && !lekar.BezDenni.Contains(cislo);
+        if (smena == Smena.Nocni) return lekar.MuzeNocni && !lekar.BezNocni.Contains(cislo);
+        return false;
     }
 
-    public static bool MuzeSlouzit(Konfigurace k, Rozpis r, int den, int i, Smena smena)
+    public static bool MuzeSlouzit(Konfigurace k, Rozpis rozpis, int den, int i, Smena smena)
     {
-        Lekar l = k.Lekari[i];
-        if (!JeDostupny(l, den, smena) || r.Sluzby[den, i] != Smena.Volno ||
-            r.Pocty[i] >= l.MaxSmen)
+        Lekar lekar = k.Lekari[i];
+        if (!JeDostupny(lekar, den, smena) || rozpis.Sluzby[den, i] != Smena.Volno ||
+            rozpis.Pocty[i] >= lekar.MaxSmen)
             return false;
 
         if (k.ZakazPoNocni && den > 0 && smena == Smena.Denni &&
-            r.Sluzby[den - 1, i] == Smena.Nocni)
+            rozpis.Sluzby[den - 1, i] == Smena.Nocni)
             return false;
 
+        // Pocitame zpet od vcerejska. Volno prerusi radu sluzeb.
         int dny = 0;
+        for (int d = den - 1; d >= 0 && rozpis.Sluzby[d, i] != Smena.Volno; d--) dny++;
+        if (dny >= lekar.MaxDniZaSebou) return false;
+        if (smena == Smena.Denni) return true;
+
         int noci = 0;
-        for (int d = den - 1; d >= 0 && r.Sluzby[d, i] != Smena.Volno; d--)
-        {
-            if (r.Sluzby[d, i] == Smena.Nocni && noci == dny)
-                noci++;
-            dny++;
-        }
-        return dny < l.MaxDniZaSebou && (smena != Smena.Nocni || noci < l.MaxNociZaSebou);
+        for (int d = den - 1; d >= 0 && rozpis.Sluzby[d, i] == Smena.Nocni; d--) noci++;
+        return noci < lekar.MaxNociZaSebou;
     }
 
     public static bool PlatnyTym(Konfigurace k, int den, int[] tym, Obsazeni potreba)
@@ -44,34 +41,36 @@ public static class Pravidla
 
         foreach (int i in tym)
         {
-            var l = k.Lekari[i];
-            if (l.VyzadujeJednohoZ.Length > 0 &&
-                !tym.Any(j => l.VyzadujeJednohoZ.Contains(k.Lekari[j].Jmeno)))
-                return false;
-
-            if (l.NesmiS.Length > 0 &&
-                (l.DnyZakazuDvojic.Length == 0 || l.DnyZakazuDvojic.Contains(den + 1)) &&
-                tym.Any(j => l.NesmiS.Contains(k.Lekari[j].Jmeno)))
-                return false;
+            var lekar = k.Lekari[i];
+            if (lekar.NesmiS.Length == 0 && lekar.VyzadujeJednohoZ.Length == 0) continue;
+            bool zakazPlati = lekar.DnyZakazuDvojic.Length == 0 || lekar.DnyZakazuDvojic.Contains(den + 1);
+            bool maDoprovod = lekar.VyzadujeJednohoZ.Length == 0;
+            foreach (int j in tym)
+            {
+                string jmeno = k.Lekari[j].Jmeno;
+                if (zakazPlati && lekar.NesmiS.Contains(jmeno)) return false;
+                if (lekar.VyzadujeJednohoZ.Contains(jmeno)) maDoprovod = true;
+            }
+            if (!maDoprovod) return false;
         }
         return true;
     }
 
     // Kontrolujeme i to, zda ve zbyvajicich dnech jeste lze splnit minima
-    public static bool SplnitelnaMinima(Konfigurace k, Rozpis r, int den)
+    public static bool SplnitelnaMinima(Konfigurace k, Rozpis rozpis, int den)
     {
         int zacatek = den / 7 * 7;
         int konec = Math.Min(zacatek + 7, k.Dni);
         for (int i = 0; i < k.Lekari.Length; i++)
         {
-            Lekar l = k.Lekari[i];
-            if (r.Pocty[i] + k.Dni - den - 1 < l.MinSmen) return false;
-            if (l.MinDennichTydne == 0) continue;
+            Lekar lekar = k.Lekari[i];
+            if (rozpis.Pocty[i] + k.Dni - den - 1 < lekar.MinSmen) return false;
+            if (lekar.MinDennichTydne == 0) continue;
 
             int denni = 0;
             for (int d = zacatek; d <= den; d++)
-                if (r.Sluzby[d, i] == Smena.Denni) denni++;
-            if (denni + konec - den - 1 < l.MinDennichTydne) return false;
+                if (rozpis.Sluzby[d, i] == Smena.Denni) denni++;
+            if (denni + konec - den - 1 < lekar.MinDennichTydne) return false;
         }
         return true;
     }

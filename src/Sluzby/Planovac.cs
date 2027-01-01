@@ -1,79 +1,78 @@
-// Jednovlaknovy zaklad. Kazdy nalezeny rozpis predavame ke zpracovani hned
 public class Planovac
 {
     readonly Konfigurace k;
-    readonly Rozpis rozpis;
-    readonly int[] indexy;
 
-    public Planovac(Konfigurace konfigurace)
-    {
-        k = konfigurace;
-        indexy = Enumerable.Range(0, k.Lekari.Length).ToArray();
-        rozpis = new Rozpis(k.Dni, k.Lekari.Length);
-    }
+    public Planovac(Konfigurace konfigurace) { k = konfigurace; }
 
     public void Hledej(Action<Rozpis> nalezeno, CancellationToken stop)
     {
-        // Pokud uz staticka dostupnost nestaci, neni potreba zkouset predchozi dny
-        for (int d = 0; d < k.Dni; d++)
+        if (Diagnostika.Problemy(k).Any()) return;
+        using var brana = new ManualResetEventSlim(true);
+        var rozpis = new Rozpis(k.Dni, k.Lekari.Length);
+        Projdi(rozpis, 0, k.Dni, nalezeno, brana, stop);
+    }
+
+    internal void Projdi(Rozpis rozpis, int od, int konec, Action<Rozpis> nalezeno,
+        ManualResetEventSlim brana, CancellationToken stop)
+    {
+        // Kazdy den zkusime vsechny denni tymy a k nim vsechny nocni.
+        brana.Wait(stop);
+        if (od == konec)
         {
-            int denni = k.Potreba(d + 1, false).Pocet;
-            int nocni = k.Potreba(d + 1, true).Pocet;
-            bool Den(Lekar l) => Pravidla.JeDostupny(l, d, Smena.Denni);
-            bool Noc(Lekar l) => Pravidla.JeDostupny(l, d, Smena.Nocni);
-            if (k.Lekari.Count(Den) < denni || k.Lekari.Count(Noc) < nocni ||
-                k.Lekari.Count(l => Den(l) || Noc(l)) < denni + nocni)
-                return;
+            nalezeno(rozpis);
+            return;
         }
-        Generuj(0, Smena.Denni);
 
-        void Generuj(int den, Smena smena)
+        foreach (int[] denni in Tymy(rozpis, od, Smena.Denni, brana, stop))
         {
-            if (stop.IsCancellationRequested) return;
-            if (den == k.Dni)
+            foreach (int i in denni) rozpis.Nastav(od, i, Smena.Denni);
+            foreach (int[] nocni in Tymy(rozpis, od, Smena.Nocni, brana, stop))
             {
-                nalezeno(rozpis);
-                return;
+                foreach (int i in nocni) rozpis.Nastav(od, i, Smena.Nocni);
+                if (Pravidla.SplnitelnaMinima(k, rozpis, od))
+                    Projdi(rozpis, od + 1, konec, nalezeno, brana, stop);
+                foreach (int i in nocni) rozpis.Nastav(od, i, Smena.Volno);
             }
-
-            bool noc = smena == Smena.Nocni;
-            var potreba = k.Potreba(den + 1, noc);
-            var dostupni = indexy.Where(i => Pravidla.MuzeSlouzit(k, rozpis, den, i, smena))
-                .OrderByDescending(i => k.Lekari[i].Preferuje == (noc ? "N" : "D"))
-                .ThenBy(i => rozpis.Pocty[i]).ToArray();
-            foreach (var tym in Tymy(dostupni, potreba.Pocet))
-            {
-                if (stop.IsCancellationRequested) return;
-                if (!Pravidla.PlatnyTym(k, den, tym, potreba)) continue;
-                foreach (int i in tym) rozpis.Nastav(den, i, smena);
-                if (!noc)
-                    Generuj(den, Smena.Nocni);
-                else if (Pravidla.SplnitelnaMinima(k, rozpis, den))
-                    Generuj(den + 1, Smena.Denni);
-
-                foreach (int i in tym) rozpis.Nastav(den, i, Smena.Volno);
-                if (stop.IsCancellationRequested) return;
-            }
+            foreach (int i in denni) rozpis.Nastav(od, i, Smena.Volno);
         }
     }
 
-    // Pozice rostou, proto nevytvorime zaroven dvojici AB i BA
-    static IEnumerable<int[]> Tymy(int[] dostupni, int pocet)
+    IEnumerable<int[]> Tymy(Rozpis rozpis, int den, Smena smena,
+        ManualResetEventSlim brana, CancellationToken stop)
     {
-        if (pocet > dostupni.Length) yield break;
-        int[] pozice = Enumerable.Range(0, pocet).ToArray();
-        while (true)
-        {
-            int[] tym = new int[pocet];
-            for (int i = 0; i < pocet; i++) tym[i] = dostupni[pozice[i]];
-            yield return tym;
+        bool noc = smena == Smena.Nocni;
+        var potreba = k.Potreba(den + 1, noc);
+        var dostupni = new List<int>();
+        for (int i = 0; i < k.Lekari.Length; i++)
+            if (Pravidla.MuzeSlouzit(k, rozpis, den, i, smena)) dostupni.Add(i);
 
-            // Posun posledni pozici s volnym mistem a dopln zbytek hned za ni
-            int j = pocet - 1;
-            while (j >= 0 && pozice[j] == dostupni.Length - pocet + j) j--;
-            if (j < 0) yield break;
-            pozice[j]++;
-            for (int i = j + 1; i < pocet; i++) pozice[i] = pozice[i - 1] + 1;
+        // Preference meni jen poradi zkousenych tymu.
+        string typ = noc ? "N" : "D";
+        var poradi = dostupni.OrderByDescending(i => k.Lekari[i].Preferuje == typ)
+                             .ThenBy(i => rozpis.Pocty[i]).ToArray();
+
+        int[] tym = new int[potreba.Pocet];
+        foreach (var skupina in Kombinace(poradi, tym, 0, 0))
+        {
+            brana.Wait(stop);
+            if (Pravidla.PlatnyTym(k, den, skupina, potreba)) yield return skupina;
+        }
+    }
+
+    // Dalsiho lekare vybirame az za predchozim. AB a BA jsou stejny tym.
+    static IEnumerable<int[]> Kombinace(int[] lide, int[] tym, int od, int pozice)
+    {
+        if (pozice == tym.Length)
+        {
+            yield return tym;
+            yield break;
+        }
+        int chybi = tym.Length - pozice;
+        for (int i = od; i <= lide.Length - chybi; i++)
+        {
+            tym[pozice] = lide[i];
+            foreach (var hotovy in Kombinace(lide, tym, i + 1, pozice + 1))
+                yield return hotovy;
         }
     }
 }
