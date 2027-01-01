@@ -1,3 +1,5 @@
+// Autor projektu: Tobiáš Bíreš
+
 // Jeden pracovni rozpis patri jednomu prohledavani
 // Index dne i lekare v poli zacina nulou
 public class Rozpis

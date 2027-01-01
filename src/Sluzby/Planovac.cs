@@ -1,3 +1,5 @@
+// Autor projektu: Tobiáš Bíreš
+
 public class Planovac
 {
     readonly Konfigurace k;

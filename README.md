@@ -2,29 +2,29 @@
 
 Konzolová aplikace v C#, která hledá možnosti, jak mezi lékaře rozdělit denní a noční služby. Načte pravidla ze souboru JSON, spočítá přípustné rozpisy a umožní je uložit do CSV.
 
-## Spuštění - Aplikace pro Windows x64
+## Spuštění z GitHubu
 
-Hotová aplikace se spouští bez instalace .NET i bez vývojového prostředí.
+Ke spuštění projektu je potřeba **.NET 10 SDK**. Vývojové prostředí není potřeba.
 
-1. Rozbalit stažený ZIP soubor.
-2. Otevřít složku `Windows`.
-3. Spustit `PROJEKT.exe`.
+1. V Průzkumníku otevřít `projekt1-main.zip` a vybrat **Extrahovat vše**.
+2. V rozbaleném projektu otevřít složku `projekt1-main`, ve které jsou vedle sebe `bin`, `config`, `src` a `test`.
+3. Otevřít složku `bin` a dvojklikem spustit **`run.bat`**.
 
-Složka `config` musí zůstat vedle souboru `PROJEKT.exe`. Obsahuje zadání a pravidla pro plánování směn.
-
-## Spuštění - Projekt z GitHubu
-
-Ke spuštění ze zdrojového kódu je potřeba **.NET 10 SDK**.
-
-1. Rozbalit stažený ZIP soubor.
-2. Otevřít terminál v kořenové složce projektu, kde jsou složky `src`, `config` a `bin`.
-3. Spustit aplikaci příkazem:
+Stejnou aplikaci lze spustit z terminálu v kořeni projektu příkazem
 
 ```powershell
-dotnet run --project src -c Release -- VO1
+dotnet run --project src -c Release
 ```
 
-Ve Windows lze aplikaci spustit také dvojklikem na `bin\run.bat`. Skript `bin\build.bat` vytvoří samostatnou aplikaci ve složce `vystupy\Windows`.
+## Samostatná aplikace pro Windows x64
+
+Stažený ZIP obsahuje zdrojové soubory. Samostatnou aplikaci stačí vytvořit jednou na počítači s .NET 10 SDK.
+
+1. V rozbaleném projektu spustit **`bin\build.bat`**. Při prvním sestavení může být potřeba internet pro stažení balíčků z NuGetu.
+2. Po úspěšném sestavení otevřít v kořeni projektu nově vytvořenou složku `vystupy\Windows`.
+3. Dvojklikem spustit **`PROJEKT.exe`**.
+
+Na jiný počítač s Windows x64 lze přenést celou složku `Windows` včetně podsložky `config`. Pro spuštění hotového EXE už není potřeba instalovat .NET.
 
 ## Základní ovládání
 

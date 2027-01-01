@@ -1,3 +1,5 @@
+// Autor projektu: Tobiáš Bíreš
+
 public static class Pravidla
 {
     // V JSON je prvni den 1, v celem vypoctu je prvni index 0

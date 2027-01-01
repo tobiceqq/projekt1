@@ -1,3 +1,5 @@
+// Autor projektu: Tobiáš Bíreš
+
 using Xunit;
 using System.Text.Json;
 

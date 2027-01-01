@@ -1,4 +1,6 @@
-﻿using System.Text;
+﻿// Autor projektu: Tobiáš Bíreš
+
+using System.Text;
 using System.Text.Json;
 
 public class Program

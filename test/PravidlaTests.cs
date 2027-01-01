@@ -1,3 +1,5 @@
+// Autor projektu: Tobiáš Bíreš
+
 using Xunit;
 
 public class PravidlaTests

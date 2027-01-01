@@ -1,3 +1,5 @@
+// Autor projektu: Tobiáš Bíreš
+
 public class Lekar
 {
     public required string Jmeno { get; set; }

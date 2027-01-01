@@ -1,3 +1,5 @@
+// Autor projektu: Tobiáš Bíreš
+
 using System.Text;
 
 public static class Export

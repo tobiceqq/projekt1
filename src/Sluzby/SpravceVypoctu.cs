@@ -1,3 +1,5 @@
+// Autor projektu: Tobiáš Bíreš
+
 using System.Collections.Concurrent;
 using System.Diagnostics;
 

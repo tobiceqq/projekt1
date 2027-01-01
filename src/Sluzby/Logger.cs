@@ -1,3 +1,5 @@
+// Autor projektu: Tobiáš Bíreš
+
 public class Logger : IDisposable
 {
     readonly StreamWriter soubor;

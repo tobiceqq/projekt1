@@ -1,3 +1,5 @@
+// Autor projektu: Tobiáš Bíreš
+
 public class Konfigurace
 {
     public string Autor { get; set; } = "";

@@ -1,3 +1,5 @@
+// Autor projektu: Tobiáš Bíreš
+
 public static class Diagnostika
 {
     static List<string> Dostupni(Konfigurace k, int den, Smena smena, string? obor = null)
